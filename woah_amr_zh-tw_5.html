@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微生物抗藥性 - 世界動物衛生組織（WOAH）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --woah-orange: #E8540A;
+    --woah-orange-light: #FDF0E8;
+    --woah-dark: #1A1A1A;
+    --woah-gray: #555;
+    --woah-lightgray: #F5F5F0;
+    --woah-border: #E0DDD5;
+    --font-heading: 'Noto Serif TC', serif;
+    --font-body: 'Noto Sans TC', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--woah-dark);
+    background: #FAFAF8;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--woah-dark);
+    color: #ccc;
+    font-size: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topbar a { color: #bbb; text-decoration: none; margin-left: 1rem; }
+  .topbar a:hover { color: var(--woah-orange); }
+
+  /* ── HEADER / NAV ── */
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--woah-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: var(--woah-orange);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 20px; font-weight: 700;
+    font-family: var(--font-heading);
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--woah-dark); font-family: var(--font-heading); }
+  .logo-text span { font-size: 11px; color: var(--woah-gray); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    text-decoration: none; color: var(--woah-gray); font-size: 14px;
+    font-weight: 500; padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover, nav a.active { color: var(--woah-orange); border-bottom-color: var(--woah-orange); }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--woah-lightgray);
+    border-bottom: 1px solid var(--woah-border);
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--woah-gray);
+  }
+  .breadcrumb-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .breadcrumb a { color: var(--woah-orange); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D1506 60%, #3D1F08 100%);
+    color: #fff;
+    padding: 80px 2rem 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8540A' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-label {
+    display: inline-block;
+    background: var(--woah-orange);
+    color: #fff; font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 3px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700; line-height: 1.3;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .hero p { font-size: 16px; color: rgba(255,255,255,.78); line-height: 1.9; max-width: 520px; }
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .hero-stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 20px 24px;
+  }
+  .hero-stat-card .num { font-size: 40px; font-weight: 700; color: var(--woah-orange); font-family: var(--font-heading); line-height: 1; }
+  .hero-stat-card .desc { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 6px; line-height: 1.5; }
+  .hero-stat-card .source { font-size: 11px; color: rgba(255,255,255,.35); margin-top: 8px; }
+
+  /* ── SECTION NAV PILLS ── */
+  .section-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--woah-border);
+    padding: 0 2rem;
+    overflow-x: auto;
+  }
+  .section-nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; gap: 0;
+  }
+  .section-nav a {
+    text-decoration: none; color: var(--woah-gray);
+    font-size: 14px; font-weight: 500;
+    padding: 16px 20px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+    display: block;
+  }
+  .section-nav a:hover { color: var(--woah-orange); border-bottom-color: var(--woah-orange); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 0 2rem 80px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 64px 0; border-bottom: 1px solid var(--woah-border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--woah-orange); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700; line-height: 1.3;
+    color: var(--woah-dark);
+    margin-bottom: 28px;
+  }
+  .section-lead {
+    font-size: 17px; line-height: 1.9;
+    color: #333; margin-bottom: 32px;
+    font-weight: 500; max-width: 800px;
+  }
+  .body-text { font-size: 15px; line-height: 1.9; color: #444; margin-bottom: 20px; }
+  .body-text strong { color: var(--woah-dark); }
+
+  /* ── IMPACT STATS ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px; margin: 40px 0;
+  }
+  .stat-card {
+    background: var(--woah-lightgray);
+    border: 1px solid var(--woah-border);
+    border-radius: 10px; padding: 28px 24px;
+    text-align: center;
+  }
+  .stat-card .num { font-size: 48px; font-weight: 700; color: var(--woah-orange); font-family: var(--font-heading); line-height: 1; }
+  .stat-card .label { font-size: 14px; color: var(--woah-gray); margin-top: 10px; line-height: 1.5; }
+  .stat-card .source { font-size: 11px; color: #aaa; margin-top: 10px; font-style: italic; }
+
+  /* ── 2-COL GRID ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: var(--woah-orange-light);
+    border-left: 4px solid var(--woah-orange);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px; margin: 28px 0;
+  }
+  .highlight-box p { font-size: 15px; line-height: 1.8; color: #333; }
+
+  /* ── PILLARS ── */
+  .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+  .pillar-card {
+    background: #fff;
+    border: 1px solid var(--woah-border);
+    border-radius: 10px; padding: 28px;
+  }
+  .pillar-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--woah-orange); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .pillar-card h4 { font-size: 16px; font-weight: 700; color: var(--woah-dark); margin-bottom: 10px; }
+  .pillar-card p { font-size: 14px; color: #555; line-height: 1.7; }
+
+  /* ── Q&A ── */
+  .qa-list { margin-top: 32px; }
+  .qa-item {
+    border-bottom: 1px solid var(--woah-border);
+    padding: 0;
+  }
+  .qa-item summary {
+    list-style: none;
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+  .qa-item summary::-webkit-details-marker { display: none; }
+  .qa-item summary .q-text { font-size: 15px; font-weight: 700; color: var(--woah-dark); }
+  .qa-item summary .toggle {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--woah-lightgray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--woah-orange); flex-shrink: 0;
+    transition: transform .25s;
+  }
+  .qa-item[open] summary .toggle { transform: rotate(45deg); }
+  .qa-answer { padding: 0 0 20px; font-size: 15px; color: #444; line-height: 1.8; }
+
+  /* ── DOCUMENT CARD ── */
+  .doc-card {
+    background: #fff;
+    border: 1px solid var(--woah-border);
+    border-radius: 10px; padding: 24px 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color .2s, box-shadow .2s;
+    text-decoration: none; color: inherit;
+  }
+  .doc-card:hover { border-color: var(--woah-orange); box-shadow: 0 4px 16px rgba(232,84,10,.1); }
+  .doc-icon {
+    width: 48px; height: 56px; background: #FDEADF;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .doc-icon svg { width: 28px; height: 28px; }
+  .doc-info h4 { font-size: 15px; font-weight: 700; color: var(--woah-dark); margin-bottom: 4px; }
+  .doc-info .type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--woah-orange); }
+  .doc-info .size { font-size: 12px; color: #aaa; margin-top: 4px; }
+
+  /* ── LINK LIST ── */
+  .link-list { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .link-list li a {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--woah-dark);
+    font-size: 15px; padding: 14px 18px;
+    background: #fff; border: 1px solid var(--woah-border);
+    border-radius: 8px;
+    transition: border-color .2s, background .2s;
+  }
+  .link-list li a:hover { border-color: var(--woah-orange); background: var(--woah-orange-light); }
+  .link-list li a .arrow { color: var(--woah-orange); font-size: 18px; }
+
+  /* ── CTA BOXES ── */
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+  .cta-box {
+    background: #fff; border: 1px solid var(--woah-border);
+    border-radius: 12px; padding: 32px;
+  }
+  .cta-box h3 { font-size: 17px; font-weight: 700; color: var(--woah-dark); margin-bottom: 16px; }
+  .cta-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .cta-box ul li {
+    font-size: 14px; color: #444; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .cta-box ul li::before { content: '→'; color: var(--woah-orange); flex-shrink: 0; font-weight: 700; }
+
+  /* ── ONE HEALTH BANNER ── */
+  .one-health-banner {
+    background: linear-gradient(135deg, #0F4C3A 0%, #1D6B53 100%);
+    border-radius: 12px; padding: 44px 48px;
+    color: #fff; margin-top: 48px;
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+  }
+  .one-health-banner h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .one-health-banner p { font-size: 15px; color: rgba(255,255,255,.8); line-height: 1.8; }
+  .one-health-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #0F4C3A;
+    font-weight: 700; font-size: 14px; padding: 12px 24px;
+    border-radius: 6px; text-decoration: none;
+    white-space: nowrap; transition: background .2s;
+  }
+  .one-health-btn:hover { background: #E1F5EE; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--woah-dark); color: rgba(255,255,255,.6);
+    padding: 60px 2rem 30px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-about { }
+  .footer-about .logo { font-family: var(--font-heading); font-size: 18px; color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .footer-about .logo span { color: var(--woah-orange); }
+  .footer-about p { font-size: 13px; line-height: 1.8; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #fff; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--woah-orange); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom a { color: rgba(255,255,255,.4); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--woah-orange); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .three-col { grid-template-columns: 1fr 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .cta-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .one-health-banner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .three-col { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+
+  /* ── VIDEO BLOCK ── */
+  .video-block {
+    background: var(--woah-lightgray);
+    border-top: 1px solid var(--woah-border);
+    border-bottom: 1px solid var(--woah-border);
+    padding: 56px 2rem;
+  }
+  .video-block-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .video-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--woah-orange);
+    margin-bottom: 10px;
+  }
+  .video-title {
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 700; color: var(--woah-dark);
+    margin-bottom: 28px; line-height: 1.35;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    background: #000;
+  }
+  .video-wrap iframe,
+  .video-wrap #yt-player-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  #yt-player-wrap { cursor: pointer; }
+  #yt-thumb {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  #yt-play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: none; border: none;
+    cursor: pointer; padding: 0;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    transition: transform .15s;
+  }
+  #yt-play-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+  #yt-player { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .video-caption {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--woah-gray);
+    line-height: 1.6;
+  }
+  .video-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #aaa;
+  }
+  .video-note a { color: var(--woah-orange); text-decoration: none; }
+  .video-note a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>世界動物衛生組織（WOAH）官方資料繁體中文版</span>
+    <div>
+      <a href="https://www.woah.org/en/what-we-do/global-initiatives/antimicrobial-resistance/" target="_blank">English原文 ↗</a>
+      <a href="#">法語</a>
+      <a href="#">西班牙語</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo-area" href="#">
+      <div class="logo-icon">W</div>
+      <div class="logo-text">
+        <strong>WOAH</strong>
+        <span>世界動物衛生組織</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#">我們是誰</a>
+      <a href="#" class="active">我們的工作</a>
+      <a href="#">我們提供什麼</a>
+      <a href="#">媒體中心</a>
+      <a href="#">WAHIS</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="#">首頁</a><span>»</span>
+    <a href="#">我們的工作</a><span>»</span>
+    <a href="#">全球倡議</a><span>»</span>
+    微生物抗藥性
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">全球倡議</div>
+      <h1>微生物抗藥性</h1>
+      <p>想像一個世界，人類、動物和植物的感染與疾病全都無法治療。隨著細菌、病毒和寄生蟲對我們用來對抗它們的藥物產生抗藥性，這一最壞的情況可能變成現實。微生物抗藥性（AMR）已成為當代最緊迫的健康議題之一。解決方案確實存在，每個人都有責任在對抗這一全球威脅中發揮作用。</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat-card">
+        <div class="num">500萬</div>
+        <div class="desc">2019年與微生物抗藥性相關的人類死亡人數（估計值）</div>
+        <div class="source">Murray CJL et al. The Lancet 2022</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="num">130萬</div>
+        <div class="desc">2019年直接由抗藥細菌導致的人類死亡人數</div>
+        <div class="source">Murray CJL et al. The Lancet 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION NAV -->
+<nav class="section-nav">
+  <div class="section-nav-inner">
+    <a href="#global-threat">全球威脅</a>
+    <a href="#impacts">影響與危害</a>
+    <a href="#resistance">抗藥機制</a>
+    <a href="#solutions">解決方案</a>
+    <a href="#one-health">防疫一體</a>
+    <a href="#qa">常見問題</a>
+    <a href="#our-action">WOAH行動</a>
+    <a href="#strategy">策略與文件</a>
+  </div>
+</nav>
+
+<!-- VIDEO BLOCK -->
+<div class="video-block">
+  <div class="video-block-inner">
+    <div class="video-label">影片介紹</div>
+    <h2 class="video-title">微生物抗藥性：我們共同面對的全球挑戰</h2>
+    <div class="video-wrap">
+      <div id="yt-player-wrap">
+        <img id="yt-thumb"
+          src="https://img.youtube.com/vi/logbJC16SJU/maxresdefault.jpg"
+          onerror="this.src='https://img.youtube.com/vi/logbJC16SJU/hqdefault.jpg'"
+          alt="點擊播放影片" />
+        <button id="yt-play-btn" aria-label="播放影片">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path d="M66.52 7.74C65.7 4.7 63.3 2.3 60.26 1.48 54.97 0 34 0 34 0S13.03 0 7.74 1.48C4.7 2.3 2.3 4.7 1.48 7.74 0 13.03 0 24 0 24s0 10.97 1.48 16.26C2.3 43.3 4.7 45.7 7.74 46.52 13.03 48 34 48 34 48s20.97 0 26.26-1.48c3.04-.82 5.44-3.22 6.26-6.26C68 34.97 68 24 68 24s0-10.97-1.48-16.26z" fill="#f00"/>
+            <path d="M45 24L27 14v20" fill="#fff"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="video-caption">世界動物衛生組織（WOAH）說明微生物抗藥性的成因、影響與解決之道。</p>
+    <p class="video-note">若影片無法顯示，請直接前往
+      <a href="https://www.youtube.com/watch?v=logbJC16SJU" target="_blank" rel="noopener">YouTube 觀看 ↗</a>
+    </p>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- GLOBAL THREAT -->
+  <section class="section" id="global-threat">
+    <div class="section-label">全球威脅</div>
+    <h2 class="section-title">微生物抗藥性正日益威脅動物與人類健康</h2>
+    <p class="section-lead">抗微生物藥物，如用於治療細菌感染的抗生素，是人類最偉大的成就之一，為人類和動物創造了更好的生活條件。在現代醫學出現之前，小傷口引起的感染可能導致血液感染甚至死亡。</p>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text">如今，抗微生物藥物幫助動物和人類過著更長壽、更健康的生活。但這種情況能持續多久？隨著先前易感的微生物（細菌、病毒、真菌和微型寄生蟲）產生抗藥性，許多這些救命藥物正在失去其效力。這種現象被稱為「微生物抗藥性」（AMR）。</p>
+        <p class="body-text">微生物抗藥性導致了所謂「超級細菌」的出現，由於有效的治療選擇減少，這給醫療工作者、獸醫師和其他動物健康服務提供者帶來了巨大挑戰。動物和人類再次面對感染時，正變得越來越無助。</p>
+        <div class="highlight-box">
+          <p><strong>微生物抗藥性逆轉了數十年的醫療進步，已成為我們時代最重大的全球衛生挑戰之一，正日益成為全球主要的死亡原因。</strong>它對動物和人類健康、生計及全球糧食安全構成日益嚴峻的威脅。</p>
+        </div>
+        <p class="body-text">好消息是，解決方案確實存在，可以遏制抗藥微生物的出現。每個人——農民、水產養殖生產者、動物健康服務提供者、醫療工作者、各國公民——都可以採取行動對抗這一全球衛生威脅。</p>
+      </div>
+      <div>
+        <div class="stats-row" style="grid-template-columns: 1fr 1fr; margin-top: 0;">
+          <div class="stat-card">
+            <div class="num" style="font-size:36px;">13億</div>
+            <div class="label">人口依賴畜牧業維生</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" style="font-size:36px;">2000萬+</div>
+            <div class="label">人口依賴水產養殖業</div>
+          </div>
+          <div class="stat-card" style="grid-column: span 2;">
+            <div class="num" style="font-size:36px;">60%+</div>
+            <div class="label">導致人類疾病的病原體源自家畜或野生動物</div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:#aaa; margin-top:12px;">資料來源：聯合國糧農組織（FAO）；世界動物衛生組織（WOAH）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTS -->
+  <section class="section" id="impacts">
+    <div class="section-label">影響與危害</div>
+    <h2 class="section-title">AMR 對動物、人類、植物及環境健康的影響</h2>
+
+    <div class="three-col">
+      <div class="pillar-card">
+        <div style="font-size:32px; margin-bottom:14px;">🐄</div>
+        <h4>動物健康</h4>
+        <p>新型抗藥菌株在陸地和水生動物中的傳播不可避免地導致動物痛苦和損失的增加，進而影響全球各地民眾的生計。</p>
+      </div>
+      <div class="pillar-card">
+        <div style="font-size:32px; margin-bottom:14px;">🌿</div>
+        <h4>環境健康</h4>
+        <p>當抗生素進入土壤和水道後，抗藥細菌菌株可能在環境中出現。負責任地使用抗生素並妥善處理未使用和過期藥物，可以減少抗藥細菌的發展風險。</p>
+      </div>
+      <div class="pillar-card">
+        <div style="font-size:32px; margin-bottom:14px;">🏥</div>
+        <h4>人類健康</h4>
+        <p>新型抗藥細菌菌株正在危及全球各地的住院病患。淋球菌感染、膀胱炎或與常規手術相關的感染（如髖關節置換術）在人類中正變得越來越難以治愈。</p>
+      </div>
+    </div>
+
+    <div class="stats-row" style="margin-top: 40px;">
+      <div class="stat-card">
+        <div class="num">500萬</div>
+        <div class="label">2019年與AMR相關的人類死亡人數</div>
+        <div class="source">Lancet 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">130萬</div>
+        <div class="label">直接由抗藥細菌導致的死亡人數</div>
+        <div class="source">Lancet 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">未知</div>
+        <div class="label">動物因AMR造成的全球疾病負擔（多項計畫正在估算中）</div>
+        <div class="source">WOAH全球動物疾病負擔計畫</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESISTANCE MECHANISM -->
+  <section class="section" id="resistance">
+    <div class="section-label">科學原理</div>
+    <h2 class="section-title">細菌如何對藥物產生抗藥性？</h2>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text">這是人類（試圖治癒疾病）與細菌等病原體（為生存而進化）之間的一場競賽。抗生素的作用原理是殺死或限制使人類和動物生病的細菌的生長。</p>
+        <p class="body-text">它們可以治癒多種動物疾病，例如奶牛的乳房炎、犬隻的呼吸道和泌尿道感染，以及魚類的鏈球菌感染，對於減少動物痛苦和死亡至關重要。</p>
+        <p class="body-text">然而，細菌非常善於隨時間適應其環境。透過隨機基因突變和微生物抗藥性特徵的轉移，它們有時可以獲得基因，使其能夠在本應殺死它們的藥物下存活。透過自然選擇，新的抗藥變體得以繁殖和擴散。</p>
+        <div class="highlight-box">
+          <p><strong>抗生素對全球健康至關重要，在有醫療依據的情況下停止使用它們，並非可行之選。我們有責任保護動物的健康和福利。</strong>但是，透過負責任地使用這些藥物——僅在必要時使用——我們可以降低病原體發展抗藥性的機會。</p>
+        </div>
+      </div>
+      <div>
+        <div style="background: var(--woah-lightgray); border-radius: 12px; padding: 32px;">
+          <h3 style="font-size:16px; font-weight:700; margin-bottom:20px; color: var(--woah-dark);">抗藥性發展過程</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width:32px; height:32px; background: var(--woah-orange); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0;">1</div>
+              <div><strong style="font-size:14px;">抗生素使用</strong><p style="font-size:13px; color:#555; margin-top:3px;">每次使用抗生素，細菌都獲得了發展抗藥性的機會。</p></div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width:32px; height:32px; background: var(--woah-orange); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0;">2</div>
+              <div><strong style="font-size:14px;">基因突變</strong><p style="font-size:13px; color:#555; margin-top:3px;">隨機基因突變使某些細菌能夠在藥物中存活。</p></div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width:32px; height:32px; background: var(--woah-orange); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0;">3</div>
+              <div><strong style="font-size:14px;">自然選擇</strong><p style="font-size:13px; color:#555; margin-top:3px;">抗藥細菌存活並繁殖，將抗藥特性傳遞給後代。</p></div>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: flex-start;">
+              <div style="width:32px; height:32px; background: var(--woah-orange); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0;">4</div>
+              <div><strong style="font-size:14px;">抗藥性擴散</strong><p style="font-size:13px; color:#555; margin-top:3px;">抗藥菌株在動物、人類和環境之間傳播。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="section" id="solutions">
+    <div class="section-label">解決方案</div>
+    <h2 class="section-title">解決方案：預防與負責任地使用抗微生物藥物</h2>
+
+    <p class="body-text">遏制微生物抗藥性可能看似艱鉅，但我們已經知道如何實現這一目標。在動物健康領域，農民、水產養殖生產者、寵物主人和相關專業人員可以採取多項措施，確保這些珍貴藥物得到負責任的使用，並在未來繼續保持其有效性。</p>
+
+    <div class="highlight-box">
+      <p>當動物生活在壓力環境中或衛生條件不佳時，它們更容易患病。因此，遵循良好的動物管理規範，注重疾病預防，並負責任地使用抗微生物藥物至關重要。<strong>透過共同努力，我們可以限制微生物抗藥性的發展，並為後代的動物和人類保護抗微生物藥物的有效性。</strong></p>
+    </div>
+
+    <h3 style="font-size:18px; font-weight:700; margin: 32px 0 16px; color: var(--woah-dark);">關鍵預防措施</h3>
+    <div class="three-col">
+      <div class="pillar-card">
+        <div style="font-size:28px; margin-bottom:12px;">💉</div>
+        <h4>疫苗接種計畫</h4>
+        <p>透過疫苗接種預防疾病，減少對抗生素的需求，同時保護動物和人類健康。</p>
+      </div>
+      <div class="pillar-card">
+        <div style="font-size:28px; margin-bottom:12px;">🏠</div>
+        <h4>生物安全措施</h4>
+        <p>在農場實施生物安全措施，防止傳染病進入動物群體，從而合理減少抗生素的使用需求。</p>
+      </div>
+      <div class="pillar-card">
+        <div style="font-size:28px; margin-bottom:12px;">📋</div>
+        <h4>負責任用藥規範</h4>
+        <p>僅在獸醫師指示下使用抗微生物藥物，遵循現有指南，避免過度使用和誤用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE HEALTH -->
+  <section class="section" id="one-health">
+    <div class="section-label">防疫一體</div>
+    <h2 class="section-title">防疫一體：我們在遏制AMR蔓延中各負其責</h2>
+
+    <p class="body-text">動物健康、人類健康和環境健康本質上是相互交織、相互依存的。我們共享土地、資源……以及病原體。危險的抗藥細菌菌株可以在動物、人類和植物群體之間以及其內部傳播，並透過水道、土壤和空氣傳播，沿途感染野生動物。</p>
+
+    <p class="body-text">由於超過60%導致人類疾病的病原體源自家畜或野生動物，保護動物和環境健康就是保護人類健康。對抗微生物抗藥性是一項真正的全球行動，必須透過<strong>「防疫一體」方法</strong>加以應對。</p>
+
+    <div class="one-health-banner">
+      <div>
+        <h3>「防疫一體」：三個領域，一個目標</h3>
+        <p>透過減少人類、動物和植物中抗微生物藥物的過度使用，我們將能夠實現更好的全球健康。這就是為什麼處理人類、動物、植物和環境健康的各個部門之間的合作至關重要。</p>
+      </div>
+      <div>
+        <a href="https://www.woah.org/en/what-we-do/global-initiatives/one-health/" target="_blank" class="one-health-btn">了解更多 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q&A -->
+  <section class="section" id="qa">
+    <div class="section-label">知識問答</div>
+    <h2 class="section-title">關於微生物抗藥性的常見問題</h2>
+
+    <div class="qa-list">
+
+      <details class="qa-item">
+        <summary><span class="q-text">什麼是微生物？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer">微生物是極微小的生物體，肉眼無法看見，只能透過顯微鏡觀察。它們包括細菌、病毒、真菌和微型寄生蟲。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">什麼是病原體？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer">病原體是能使人類、動物和植物生病的生物體。它們可以是細菌、病毒、真菌和寄生蟲。然而，其中許多是無害的，因此不被視為病原體。例如，許多非致病性細菌是動物和人類正常腸道菌群的一部分，被稱為共生細菌，有助於腸道的正常功能。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">病原體如何對抗微生物藥物產生抗藥性？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer">微生物抗藥性是由隨機突變和自然選擇驅動的現象。一些細菌還能夠與其他細菌共享遺傳物質，加速抗藥性在人類、動物、植物和環境中細菌群體中的傳播。抗微生物藥物的不當使用大大加速了微生物抗藥性的發展，因為這些藥物對具有抗藥性狀的細菌施加了選擇壓力，使其得以存活和繁殖。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">誰受到微生物抗藥性的影響？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer"><strong>所有人</strong>都受到全球微生物抗藥性上升的影響。這是一個威脅人類、動物、植物和環境健康的全球性問題。AMR的影響在中低收入國家更為嚴重，這些國家獲得醫療或獸醫服務的機會有限，且由於資源不足，抗微生物藥物的使用監管和控制較為薄弱。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">抗生素對病毒感染有效嗎？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer"><strong>不。</strong>抗生素在正確使用時，治療的是細菌感染，而非病毒感染。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">抗生素和抗微生物藥物有何區別？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer">雖然所有抗生素都是抗微生物藥物，但並非所有抗微生物藥物都是抗生素。抗微生物藥物是殺死病原體或阻止其生長的物質。抗生素是一種專門針對細菌的抗微生物藥物。同樣地，抗真菌藥物用於對抗真菌。抗生素和抗真菌藥物都是抗微生物藥物。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">我們不應該把抗微生物藥物留給人類使用嗎？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer"><strong>不應該。</strong>我們有責任保護家畜的福祉，而我們的健康與它們的健康息息相關。禁止在動物中使用抗微生物藥物將嚴重損害動物健康和福利、糧食安全以及農業社區的生計，進而對國家經濟和糧食安全產生負面影響。透過在動物和人類中負責任地使用抗微生物藥物，我們可以保護它們對所有人的有效性。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">我們能完全解決微生物抗藥性問題嗎？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer"><strong>不能完全解決。</strong>任何措施都無法阻止細菌或其他病原體適應環境並發展抗藥性。然而，有可能將這一過程減緩到足以成為可管理的程度，並保護治療動物、人類和植物感染所需的抗微生物藥物的有效性。</div>
+      </details>
+
+      <details class="qa-item">
+        <summary><span class="q-text">減少抗微生物藥物使用，人類和動物不會更容易患病嗎？</span><span class="toggle">+</span></summary>
+        <div class="qa-answer"><strong>不會。</strong>抗微生物藥物是治療生病動物和人類的藥物，必須按照現有指南使用。正是透過減少過度使用和誤用，我們才能遏制微生物抗藥性。事實上，我們可以透過疫苗接種計畫或透過在農場實施生物安全措施等其他相關措施來預防動物和人類疾病，從而防止傳染病進入動物群體。</div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- OUR ACTION -->
+  <section class="section" id="our-action">
+    <div class="section-label">WOAH行動</div>
+    <h2 class="section-title">引領對抗微生物抗藥性的戰役</h2>
+
+    <p class="body-text">全球威脅需要全球協調一致的應變措施。世界動物衛生組織（WOAH）在引領全球對抗微生物抗藥性的戰役中具有獨特優勢。無論是與各國獸醫和水生動物健康服務密切合作、收集和分析動物中抗微生物藥物使用數據，還是倡導改善相關規範，我們都在積極行動，引導世界走向一個更健康、更可持續的未來。</p>
+
+    <h3 style="font-size:18px; font-weight:700; margin: 36px 0 16px; color: var(--woah-dark);">AMR 工作組</h3>
+    <p class="body-text">為應對這一全球衛生挑戰，<strong>微生物抗藥性工作組（AMRWG）</strong>於2019年成立。AMRWG支持WOAH關於微生物抗藥性和謹慎使用抗微生物藥物策略的實施。</p>
+
+    <ul class="link-list">
+      <li><a href="https://www.woah.org/en/what-we-do/standards/standard-setting-process/working-groups/working-group-on-antimicrobial-resistance/" target="_blank"><span>微生物抗藥性工作組（AMRWG）</span><span class="arrow">→</span></a></li>
+      <li><a href="https://www.woah.org/en/what-we-offer/improving-veterinary-services/pvs-pathway/" target="_blank"><span>獸醫服務效能評估路徑（PVS Pathway）</span><span class="arrow">→</span></a></li>
+      <li><a href="https://gbads.woah.org/" target="_blank"><span>全球動物疾病負擔計畫（GBADs）</span><span class="arrow">→</span></a></li>
+      <li><a href="https://amu.woah.org/amu-system-portal/home" target="_blank"><span>ANIMUSE：動物抗微生物藥物使用數據平台</span><span class="arrow">→</span></a></li>
+    </ul>
+
+    <h3 style="font-size:18px; font-weight:700; margin: 40px 0 16px; color: var(--woah-dark);">提升獸醫服務應對AMR的能力</h3>
+    <p class="body-text">獸醫師和水生動物健康專業人員是動物健康領域遏制微生物抗藥性傳播的第一道防線。他們照護陸地和水生病畜，並決定何時以及如何施用抗生素和其他抗微生物藥物。</p>
+    <p class="body-text">他們還提供如何按照良好的動物飼養和生物安全規範飼養動物的建議，以預防和控制疾病，從而合理減少抗生素的需求。<strong>WOAH的國際標準為各國動物健康服務提供指導，支持對動物進行有效治療，同時限制抗藥病原體菌株的出現。</strong></p>
+
+    <div class="highlight-box">
+      <p>WOAH的旗艦計畫——<strong>獸醫服務效能評估路徑（PVS Pathway）</strong>，為各國動物健康服務提供對其各個工作領域（包括微生物抗藥性）優勢和不足的全面了解。然後支持它們最有效地彌補已確定的差距並優先考慮其行動。</p>
+    </div>
+
+    <p class="body-text">一旦各國確定了更有效對抗AMR所需的措施，有時可能因缺乏財政資源而受阻。<strong>AMR多夥伴信託基金</strong>由WOAH與合作夥伴共同管理，支持中低收入國家按照多部門「防疫一體」方法實施AMR國家行動計畫。</p>
+  </section>
+
+  <!-- STRATEGY & DOCUMENTS -->
+  <section class="section" id="strategy">
+    <div class="section-label">策略與文件</div>
+    <h2 class="section-title">我們的AMR策略</h2>
+
+    <p class="body-text">WOAH的AMR策略圍繞四大支柱，旨在全面遏制AMR蔓延：</p>
+
+    <div class="pillars">
+      <div class="pillar-card">
+        <div class="pillar-num">1</div>
+        <h4>支持良好治理與能力建設</h4>
+        <p>幫助各國建立有效的獸醫服務體系，提升應對AMR的制度能力和人力資源。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">2</div>
+        <h4>鼓勵實施國際標準</h4>
+        <p>推動各國採納和實施WOAH制定的AMR相關國際標準和規範指南。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">3</div>
+        <h4>透過監測和研究加強知識</h4>
+        <p>收集、分析和傳播動物抗微生物藥物使用及抗藥性的全球數據，支持循證決策。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">4</div>
+        <h4>提高AMR認知與理解</h4>
+        <p>在全球範圍內開展公眾教育和意識提升活動，讓各界了解AMR的威脅及解決方案。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; font-weight:700; margin: 48px 0 20px; color: var(--woah-dark);">主要文件</h3>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <a href="https://www.woah.org/app/uploads/2021/03/en-amr-strategy-final.pdf" target="_blank" class="doc-card">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="doc-info">
+          <div class="type">策略計畫 · PDF</div>
+          <h4>微生物抗藥性與謹慎使用抗微生物藥物策略</h4>
+          <div class="size">309 KB · 點擊下載原文PDF</div>
+        </div>
+      </a>
+
+      <a href="https://claude.ai/public/artifacts/59cb9a47-8b6a-49f1-9e77-199c5751e364" target="_blank" class="doc-card">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="doc-info">
+          <div class="type">參考清單</div>
+          <h4>獸醫重要性抗微生物藥物清單</h4>
+          <div class="size">就如何在獸醫學中使用某些被視為預防和控制人類感染高優先級藥物提供具體建議</div>
+        </div>
+      </a>
+
+      <a href="https://www.woah.org/en/document/antimicrobial-resistance-multi-partner-trust-fund-annual-report-2021/" target="_blank" class="doc-card">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E8540A" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="doc-info">
+          <div class="type">年度報告</div>
+          <h4>AMR多夥伴信託基金年度報告（2021年）</h4>
+          <div class="size">記錄AMR基金支持中低收入國家行動計畫的成果</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- CTA BOXES -->
+    <div class="cta-grid" style="margin-top: 48px;">
+      <div class="cta-box">
+        <h3>🌾 若您生產、使用或開具抗微生物藥物，請改善您的規範：</h3>
+        <ul>
+          <li>遵循我們的抗微生物藥物負責任使用指南</li>
+          <li>傳播關於微生物抗藥性及其解決方案的知識</li>
+          <li>參加AMR能力建設培訓工作坊</li>
+        </ul>
+      </div>
+      <div class="cta-box">
+        <h3>🙋 作為關心此議題的公民，您可以這樣做：</h3>
+        <ul>
+          <li>按照獸醫師的處方使用抗微生物藥物（如抗生素）</li>
+          <li>了解微生物抗藥性的相關知識</li>
+          <li>向身邊的人傳播正確的用藥觀念</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">WOAH <span>世界動物衛生組織</span></div>
+        <p>我們是全球動物健康的權威機構。創立於1924年，是一個致力於透明傳播動物疾病信息、改善全球動物健康，進而建立更安全、更健康、更可持續世界的國際組織。</p>
+      </div>
+      <div class="footer-col">
+        <h4>我們的工作</h4>
+        <ul>
+          <li><a href="https://www.woah.org/en/what-we-do/animal-health-and-welfare/animal-diseases/" target="_blank">動物疾病</a></li>
+          <li><a href="https://www.woah.org/en/what-we-do/global-initiatives/antimicrobial-resistance/" target="_blank">微生物抗藥性</a></li>
+          <li><a href="https://www.woah.org/en/what-we-do/global-initiatives/one-health/" target="_blank">防疫一體</a></li>
+          <li><a href="https://www.woah.org/en/what-we-do/global-initiatives/food-safety/" target="_blank">食品安全</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>標準</h4>
+        <ul>
+          <li><a href="https://www.woah.org/en/what-we-do/standards/codes-and-manuals/" target="_blank">規範與手冊</a></li>
+          <li><a href="https://www.woah.org/en/what-we-do/standards/standard-setting-process/" target="_blank">標準制定流程</a></li>
+          <li><a href="https://www.woah.org/en/what-we-do/publications/" target="_blank">出版物</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>資源</h4>
+        <ul>
+          <li><a href="https://wahis.oie.int/" target="_blank">WAHIS疾病數據</a></li>
+          <li><a href="https://amu.woah.org/" target="_blank">ANIMUSE平台</a></li>
+          <li><a href="https://training.oie.int/" target="_blank">培訓平台</a></li>
+          <li><a href="https://www.woah.org/en/media/news/" target="_blank">最新消息</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 世界動物衛生組織（WOAH）。本頁為繁體中文翻譯版，原文版權歸WOAH所有。</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="https://www.woah.org/en/what-we-do/global-initiatives/antimicrobial-resistance/" target="_blank">English原文</a>
+        <a href="#">隱私政策</a>
+        <a href="#">聯絡我們</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Section nav smooth scroll ── */
+  document.querySelectorAll('.section-nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ── YouTube IFrame API ── */
+  var ytPlayer;
+
+  window.onYouTubeIframeAPIReady = function () {
+    // API loaded — player created on demand when user clicks
+  };
+
+  function loadYTAPI() {
+    if (window.YT && window.YT.Player) { createPlayer(); return; }
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    // onYouTubeIframeAPIReady will not fire in file:// for some browsers,
+    // so we also poll as a fallback
+    var poll = setInterval(function () {
+      if (window.YT && window.YT.Player) {
+        clearInterval(poll);
+        if (!ytPlayer) createPlayer();
+      }
+    }, 200);
+  }
+
+  function createPlayer() {
+    var wrap = document.getElementById('yt-player-wrap');
+    if (!wrap) return;
+    // Replace thumbnail UI with an actual iframe player div
+    wrap.innerHTML = '<div id="yt-player"></div>';
+    ytPlayer = new YT.Player('yt-player', {
+      videoId: 'logbJC16SJU',
+      playerVars: { autoplay: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: function (e) { e.target.playVideo(); }
+      }
+    });
+  }
+
+  document.getElementById('yt-play-btn').addEventListener('click', loadYTAPI);
+  document.getElementById('yt-thumb').addEventListener('click', loadYTAPI);
+</script>
+
+</body>
+</html>
