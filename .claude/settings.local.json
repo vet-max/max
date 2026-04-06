@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(taskkill:*)",
+      "Bash(grep -E \"^\\(express|bcryptjs|jsonwebtoken|sql\\\\.js|tsx\\)$\")",
+      "Bash(vercel:*)",
+      "Bash(kill %1)",
+      "Bash(pkill -f \"vercel whoami\")",
+      "Bash(gh --version)",
+      "Bash(git --version)",
+      "Bash(npm list:*)",
+      "Bash(gh auth:*)",
+      "Bash(cmd.exe:*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/max/AppData/Local/Programs/**)",
+      "Bash(where.exe gh:*)"
+    ]
+  }
+}
